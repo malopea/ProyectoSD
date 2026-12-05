@@ -7,7 +7,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class servidor {
-	public static final int puerto= 4321; 
+	public static final int puerto= 5555; 
 	
 	public static void main(String[] args) {
 		ExecutorService poolHi = Executors.newCachedThreadPool();
@@ -17,10 +17,11 @@ public class servidor {
 				Socket cliS = servS.accept();
 				cliNHilo hilC= new cliNHilo(cliS);
 				poolHi.execute(hilC);
+				
 			}
 			
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			
 			e.printStackTrace();
 		}
 		
