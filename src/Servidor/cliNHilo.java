@@ -24,11 +24,33 @@ public class cliNHilo implements Runnable {
 			this.entrada=entradaC; //creados entradaC y salidaC, para poder usar try with resources
 			this.salida=salidaC;
 			
-			//			salida.write("Conectado Correctamente");
-//			salida.newLine();
-//			salida.flush();
-//			String mPrueba=entrada.readLine();
-//			System.out.println(mPrueba);
+			boolean conexAbierta=true;
+			
+			while (conexAbierta) {
+				this.enviar("Introduce el número correspondiente para seleccionar la opción:");
+				this.enviar("1. Crear Sala");
+				this.enviar("2. Unirse a Sala"); //Cuando una sala tenga 2 jugadores, el juego comenzara de manera automatica
+				this.enviar("3. Ver Ranking");
+				this.enviar("0. Salir");
+				String selec = entrada.readLine();
+				switch (selec) {
+					case "1":
+						break;
+					case "2":
+						break;
+					case "3":
+						break;
+					case "0":
+						conexAbierta=false;
+						break;
+					default:
+						this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
+						break;
+				}
+					
+				
+				
+			}
 			
 		} catch (IOException e) {
 			
