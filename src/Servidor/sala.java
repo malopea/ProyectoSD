@@ -1,7 +1,7 @@
 package Servidor;
 
 public class sala {
-	public String cod; //codigo de referencia a la sala, que permite unirse a otro jugador(no se si hacerlo random o poder elegir)
+	public String cod; //codigo de referencia a la sala, que permite unirse a otro jugador(sera random )
 	public cliNHilo P1;//El jugador sera el hilo, al final es el jugador dentro del paquete servidor
 	public cliNHilo P2;//Una sala como maximo esta formada por 2 jugadores
 	
@@ -21,7 +21,7 @@ public class sala {
 	}
 	
 	public  boolean estaLlena() {
-		return !(this.P2==null);//si p2 null, devuelve false (vacia)
+		return !(this.P2==null);//si p2 null, devuelve false (vacia), au que ahora que lo pienso revisar, si el P1 se va cerrar sala???, o dejar que se meta otro?
 	}
 	
 	public cliNHilo getP1() {
@@ -31,12 +31,12 @@ public class sala {
 		return this.P2;
 	}
 	
-	public String getCod() {
+	public String getCod() { //como sera random no se necesita un set
 		return this.cod;
 	}
 	
 	public boolean codCorrecto(String a) {
-		return this.cod==a;
+		return this.cod.equalsIgnoreCase(a); //!case sensible
 	}
 
 }
