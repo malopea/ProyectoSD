@@ -7,7 +7,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class salaManejador {
 	
 	public ConcurrentHashMap<String, sala> listaSalas=new ConcurrentHashMap<>(); //concurrent es como un hashmap normal, pero que permite su uso en servidores concurrentes
-
+	
+	public salaManejador() {
+		
+	}
+	
 	public void crearSala(cliNHilo a) {
 		//Como quieor que tambien haya letras, random por si solo no sirve
 		String posibCar = "qwertyuiopasdfghjklzxcvbnm1234567890"; //hay 36 caracteres porque he quitado la ñ

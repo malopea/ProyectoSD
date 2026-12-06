@@ -13,10 +13,12 @@ public class cliNHilo implements Runnable {
 	public BufferedReader entrada;
 	public BufferedWriter salida; // creadas como atributos de la clase, para poder utilizarlos en el metdo enviar
 	public String nom; //Como esta va a ser nuestra "clase" jugador, debo guardar el nombre de cada jugador
+	public salaManejador salaGen;
 	
-	public cliNHilo(Socket a) {
+	public cliNHilo(Socket a, salaManejador b) {
 		this.cliS=a;
 		this.nom=null;
+		this.salaGen=b;
 	}
 
 	@Override
@@ -50,10 +52,7 @@ public class cliNHilo implements Runnable {
 					default:
 						this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
 						break;
-				}
-					
-				
-				
+				}	
 			}
 			
 		} catch (IOException e) {

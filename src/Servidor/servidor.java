@@ -11,11 +11,12 @@ public class servidor {
 	
 	public static void main(String[] args) {
 		ExecutorService poolHi = Executors.newCachedThreadPool();
+		salaManejador salaGen= new salaManejador();
 		
 		try(ServerSocket servS= new ServerSocket(puerto);) {
 			while(true) {
 				Socket cliS = servS.accept();
-				cliNHilo hilC= new cliNHilo(cliS);
+				cliNHilo hilC= new cliNHilo(cliS, salaGen);
 				poolHi.execute(hilC);
 				
 			}
