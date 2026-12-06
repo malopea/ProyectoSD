@@ -33,30 +33,76 @@ public class cliNHilo implements Runnable {
 			boolean conexAbierta=true;
 			
 			while (conexAbierta) {
-				this.enviar("Introduce el número correspondiente para seleccionar la opción:");
-				this.enviar("1. Crear Sala");
-				this.enviar("2. Unirse a Sala"); //Cuando una sala tenga 2 jugadores, el juego comenzara de manera automatica
-				this.enviar("3. Ver Ranking");
-				this.enviar("0. Salir");
-				String selec = entrada.readLine();
-
-				switch (selec) {
-				
-					case "1":
-						this.codSala=this.salaGen.crearSala(this); //TODO: mostrar el numero de la sala
-						break;
-					case "2":
-						this.salaGen.unirseSala(this, null);
-						break;
-					case "3":
-						break;
-					case "0":
-						conexAbierta=false;
-						break;
-					default:
-						this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
-						break;
-				}	
+				if(this.codSala==null) { //Menu cuando no esta en sala
+					this.enviar("Introduce el número correspondiente para seleccionar la opción:");
+					this.enviar("1. Crear Sala");
+					this.enviar("2. Unirse a Sala"); 
+					this.enviar("3. Ver Ranking");
+					this.enviar("0. Salir");
+					String selec = entrada.readLine();
+					
+					switch (selec) {
+					
+						case "1":
+							if(this.codSala!=null) {
+								this.enviar("Ya estas en una sala, salte de ella antes de crear una nueva.");
+							}
+							else {
+								this.codSala=this.salaGen.crearSala(this); 
+								this.enviar("El codigo de la sala es:");
+								this.enviar(this.codSala); 
+							}
+							break;
+						case "2":
+							this.enviar("Introduce el codigo de 5 caracteres para entrar a la sala (no es sensible a mayusculas)");
+							String codC2 = entrada.readLine();
+							this.codSala=this.salaGen.unirseSala(this, codC2);
+							if(codSala==null) {
+								this.enviar("No existen salas con ese codigo");
+							}
+							else {
+								this.enviar("Te has unido a la sala con el codigo:");
+								this.enviar(this.codSala);
+							}
+							break;
+						case "3":
+							break;
+						case "0":
+							conexAbierta=false;
+							break;
+						default:
+							this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
+							break;
+					}
+				}
+				else { //Menu cuando esta en una sala
+					this.enviar("Introduce el número correspondiente para seleccionar la opción:");
+					this.enviar("1. Empezar partida"); //Si todavia no tiene compañero, le saldra un mensaje, se empezara en cuanto tengas compañero
+					this.enviar("2. Ver compañero"); //Si uno de los 2 no esta "listo" podran comprobar el nombre del otro compañero
+					this.enviar("3. Salir/Cerrar la sala"); //si es el creador de la sala se cerrara, si no, se saldra y la dejara medio vacia
+					this.enviar("0. Salir"); //Aplicara la opcion 3 y luego cerrara el cliente
+					String selec = entrada.readLine();
+					
+					switch (selec) {
+					
+						case "1":
+							
+							break;
+						case "2":
+							
+							break;
+						case "3":
+							
+							break;
+						case "0":
+							
+							break;
+						default:
+							this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
+							break;
+					}
+				}
+					
 			}
 			
 		} catch (IOException e) {

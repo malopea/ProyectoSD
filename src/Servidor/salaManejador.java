@@ -15,14 +15,14 @@ public class salaManejador {
 	public String crearSala(cliNHilo a) {
 		//Como quieor que tambien haya letras, random por si solo no sirve
 		String posibCar = "qwertyuiopasdfghjklzxcvbnm1234567890"; //hay 36 caracteres porque he quitado la ñ
-		int i =5;
+		int i =0;
 		char[] cod= new char[5];
 		Random aleat = new Random();
 		int ind=0;
-		while (i!=0) {
+		while (i<5) {
 			ind = aleat.nextInt(0, 36);
 			cod[i]=posibCar.charAt(ind);
-			i--;
+			i++;
 		} //Creada el codigo de la sala
 		
 		
@@ -33,15 +33,20 @@ public class salaManejador {
 		return codStr;
 	}
 	
-	public boolean unirseSala(cliNHilo a, String codP) {
+	public String unirseSala(cliNHilo a, String codP) {
 		sala pos=this.listaSalas.get(codP);
 		if(pos==null) {
 			//sala inexistente, comando mal puesto
-			return false;
+			return null;
 		}
 		else {
-			boolean result=pos.anadirP2(a); //true si consigue meterla, false caso contrario
-			return result;
+			boolean result=pos.anadirP2(a); //true si consigue meterle, false caso contrario
+			if(result) {
+				return codP;
+			}
+			else {
+				return null;
+			}
 		}
 	}
 	
