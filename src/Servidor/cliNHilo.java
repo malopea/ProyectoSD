@@ -14,11 +14,13 @@ public class cliNHilo implements Runnable {
 	public BufferedWriter salida; // creadas como atributos de la clase, para poder utilizarlos en el metdo enviar
 	public String nom; //Como esta va a ser nuestra "clase" jugador, debo guardar el nombre de cada jugador
 	public salaManejador salaGen;
+	public String codSala; //si es null no esta en ninguna sala, si no es la key de la sala
 	
 	public cliNHilo(Socket a, salaManejador b) {
 		this.cliS=a;
 		this.nom=null;
 		this.salaGen=b;
+		this.codSala=null;
 	}
 
 	@Override
@@ -41,8 +43,10 @@ public class cliNHilo implements Runnable {
 				switch (selec) {
 				
 					case "1":
+						this.codSala=this.salaGen.crearSala(this); //TODO: mostrar el numero de la sala
 						break;
 					case "2":
+						this.salaGen.unirseSala(this, null);
 						break;
 					case "3":
 						break;

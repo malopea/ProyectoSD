@@ -12,7 +12,7 @@ public class salaManejador {
 		
 	}
 	
-	public void crearSala(cliNHilo a) {
+	public String crearSala(cliNHilo a) {
 		//Como quieor que tambien haya letras, random por si solo no sirve
 		String posibCar = "qwertyuiopasdfghjklzxcvbnm1234567890"; //hay 36 caracteres porque he quitado la ñ
 		int i =5;
@@ -30,7 +30,7 @@ public class salaManejador {
 		sala salaAct= new sala(codStr,a);
 		listaSalas.put(codStr, salaAct);	
 		
-		//necesidad de devolver algo para saber la sala creada (me debato entre string y el objeto sala)
+		return codStr;
 	}
 	
 	public boolean unirseSala(cliNHilo a, String codP) {
