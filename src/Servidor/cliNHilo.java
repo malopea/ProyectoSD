@@ -12,9 +12,11 @@ public class cliNHilo implements Runnable {
 	public Socket cliS;
 	public BufferedReader entrada;
 	public BufferedWriter salida; // creadas como atributos de la clase, para poder utilizarlos en el metdo enviar
+	public String nom; //Como esta va a ser nuestra "clase" jugador, debo guardar el nombre de cada jugador
 	
 	public cliNHilo(Socket a) {
 		this.cliS=a;
+		this.nom=null;
 	}
 
 	@Override
