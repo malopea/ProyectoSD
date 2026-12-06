@@ -17,13 +17,14 @@ public class servLeerHilo implements Runnable{
 		try {
 			mostrar=this.entrada.readLine();
 			while(mostrar!=null) {
-				System.out.println();
+				System.out.println(mostrar);
 				mostrar=this.entrada.readLine();
 			}
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		System.exit(0);
 		
 	}
 }

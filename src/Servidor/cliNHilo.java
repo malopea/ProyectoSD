@@ -33,7 +33,9 @@ public class cliNHilo implements Runnable {
 				this.enviar("3. Ver Ranking");
 				this.enviar("0. Salir");
 				String selec = entrada.readLine();
+
 				switch (selec) {
+				
 					case "1":
 						break;
 					case "2":
