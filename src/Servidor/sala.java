@@ -12,9 +12,12 @@ public class sala {
 		//asignandole null permite saber cuando esta llena o vaciaa
 	}
 	
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
+	public boolean anadirP2(cliNHilo a) {
+		if(this.estaLlena()) {
+			return false;
+		}
+		this.P2=a;
+		return true;
 	}
 	
 	public  boolean estaLlena() {
