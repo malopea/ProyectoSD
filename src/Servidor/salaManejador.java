@@ -21,11 +21,29 @@ public class salaManejador {
 			i--;
 		} //Creada el codigo de la sala
 		
+		
 		String codStr = new String(cod);
 		sala salaAct= new sala(codStr,a);
 		listaSalas.put(codStr, salaAct);	
+		
+		//necesidad de devolver algo para saber la sala creada (me debato entre string y el objeto sala)
 	}
 	
+	public boolean unirseSala(cliNHilo a, String codP) {
+		sala pos=this.listaSalas.get(codP);
+		if(pos==null) {
+			//sala inexistente, comando mal puesto
+			return false;
+		}
+		else {
+			boolean result=pos.anadirP2(a); //true si consigue meterla, false caso contrario
+			return result;
+		}
+	}
+	
+	public void eliminarSala(String cod) {
+		this.listaSalas.remove(cod);	
+	}
 	
 
 }
