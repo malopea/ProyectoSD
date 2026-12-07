@@ -32,6 +32,9 @@ public class cliNHilo implements Runnable {
 			
 			boolean conexAbierta=true;
 			
+			this.enviar("Introduce tu nombre");
+			this.nom = entrada.readLine();
+			
 			while (conexAbierta) {
 				if(this.codSala==null) { //Menu cuando no esta en sala
 					this.enviar("Introduce el número correspondiente para seleccionar la opción:");
@@ -96,7 +99,13 @@ public class cliNHilo implements Runnable {
 								this.enviar("Todavia no hay un compañero en esta sala");
 							}
 							else {
-								this.enviar(actual.getP2().getNombre());
+								if(actual.getP2().getNombre()==this.nom) {
+									this.enviar(actual.getP1().getNombre());
+								}
+								else {
+									this.enviar(actual.getP2().getNombre());
+								}
+								
 							}
 							
 							break;
