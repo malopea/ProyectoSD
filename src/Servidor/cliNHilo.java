@@ -65,7 +65,7 @@ public class cliNHilo implements Runnable {
 								this.enviar(this.codSala);
 							}
 							break;
-						case "3":
+						case "3": //TODO
 							break;
 						case "0":
 							conexAbierta=false;
@@ -85,17 +85,26 @@ public class cliNHilo implements Runnable {
 					
 					switch (selec) {
 					
-						case "1":
+						case "1": //TODO
 							
 							break;
 						case "2":
+							String nComp;
+							sala actual; 
+							actual=this.salaGen.buscarSala(this.codSala);
+							if(actual.getP2()==null) {
+								this.enviar("Todavia no hay un compañero en esta sala");
+							}
+							else {
+								this.enviar(actual.getP2().getNombre());
+							}
 							
 							break;
-						case "3":
-							
+						case "3":  //TODO
+							conexAbierta=false; 
 							break;
-						case "0":
-							
+						case "0":  //TODO
+							conexAbierta=false;
 							break;
 						default:
 							this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
@@ -123,6 +132,10 @@ public class cliNHilo implements Runnable {
 		}
 		
 		
+	}
+	
+	public String getNombre() {
+		return this.nom;
 	}
 
 }

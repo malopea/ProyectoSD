@@ -34,7 +34,7 @@ public class salaManejador {
 	}
 	
 	public String unirseSala(cliNHilo a, String codP) {
-		sala pos=this.listaSalas.get(codP);
+		sala pos=this.listaSalas.get(codP.trim().toLowerCase());
 		if(pos==null) {
 			//sala inexistente, comando mal puesto
 			return null;
@@ -52,6 +52,10 @@ public class salaManejador {
 	
 	public void eliminarSala(String cod) {
 		this.listaSalas.remove(cod);	
+	}
+	
+	public sala buscarSala(String cod) {
+		return this.listaSalas.get(cod);
 	}
 	
 
