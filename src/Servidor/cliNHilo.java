@@ -43,7 +43,9 @@ public class cliNHilo implements Runnable {
 					this.enviar("3. Ver Ranking");
 					this.enviar("0. Salir");
 					String selec = entrada.readLine();
-					
+					if (selec == null) {
+						selec = "0";
+					}
 					switch (selec) {
 					
 						case "1":
@@ -73,6 +75,8 @@ public class cliNHilo implements Runnable {
 						case "0":
 							conexAbierta=false;
 							break;
+						case null:
+							
 						default:
 							this.enviar("El mensaje introducido no se encuentra en el rango aceptable, vuelve a intentarlo");
 							break;
@@ -85,7 +89,9 @@ public class cliNHilo implements Runnable {
 					this.enviar("3. Salir/Cerrar la sala"); //si es el creador de la sala se cerrara, si no, se saldra y la dejara medio vacia
 					this.enviar("0. Salir"); //Aplicara la opcion 3 y luego cerrara el cliente
 					String selec = entrada.readLine();
-					
+					if (selec == null) {
+						selec = "0";
+					}
 					switch (selec) {
 					
 						case "1": //TODO
@@ -95,24 +101,73 @@ public class cliNHilo implements Runnable {
 							String nComp;
 							sala actual; 
 							actual=this.salaGen.buscarSala(this.codSala);
-							if(actual.getP2()==null) {
-								this.enviar("Todavia no hay un compañero en esta sala");
-							}
-							else {
-								if(actual.getP2().getNombre()==this.nom) {
-									this.enviar(actual.getP1().getNombre());
-								}
-								else {
-									this.enviar(actual.getP2().getNombre());
-								}
+							if (actual == null) {
+								this.enviar("El administrador ha eliminado la sala");
+								this.codSala = null; 
 								
 							}
+							else {
+								if(actual.getP2()==null) {
+									this.enviar("Todavia no hay un compañero en esta sala");
+								}
+								else {
+									if(actual.getP2()==this) {
+										this.enviar(actual.getP1().getNombre());
+									}
+									else {
+										this.enviar(actual.getP2().getNombre());
+									}
+									
+								}
+							}
+							
 							
 							break;
-						case "3":  //TODO
-							conexAbierta=false; 
+						case "3":  //Si es el P2 la sala no se elimina, simplemente se deja un espacio vacio
+							sala actual3;
+							actual3 = this.salaGen.buscarSala(this.codSala);
+							if(actual3!=null) {
+								if(actual3.getP2()!=null) { //existe P2
+									if(actual3.getP2()==this) { //es p2
+										actual3.borrarP2();
+																				
+									}
+									else { //es p1,
+										cliNHilo p2= actual3.getP2();
+										p2.codSala=null;
+										actual3.borrarP2();
+										this.salaGen.eliminarSala(this.codSala);
+										p2.enviar("El administrador de la sala ha eliminado la sala");
+									}
+								}
+								else { //no existe P2, osea es P1 solo y eres tu
+									this.salaGen.eliminarSala(this.codSala);
+								}
+								this.codSala=null;
+							}	 
 							break;
-						case "0":  //TODO
+						case "0":  
+							sala actual0;
+							actual0 = this.salaGen.buscarSala(this.codSala);
+							if(actual0!=null) {
+								if(actual0.getP2()!=null) { //existe P2
+									if(actual0.getP2()==this) { //es p2
+										actual0.borrarP2();
+																				
+									}
+									else { //es p1,
+										cliNHilo p2= actual0.getP2();
+										p2.codSala=null;
+										actual0.borrarP2();
+										this.salaGen.eliminarSala(this.codSala);
+										p2.enviar("El administrador de la sala ha eliminado la sala");
+									}
+								}
+								else { //no existe P2, osea es P1 solo y eres tu
+									this.salaGen.eliminarSala(this.codSala);
+								}
+								this.codSala=null;
+							}
 							conexAbierta=false;
 							break;
 						default:
@@ -146,5 +201,6 @@ public class cliNHilo implements Runnable {
 	public String getNombre() {
 		return this.nom;
 	}
+	
 
 }

@@ -12,7 +12,7 @@ public class sala {
 		//asignandole null permite saber cuando esta llena o vaciaa
 	}
 	
-	public boolean anadirP2(cliNHilo a) {
+	public synchronized boolean anadirP2(cliNHilo a) {
 		if(this.estaLlena()) {
 			return false;
 		}
@@ -20,14 +20,14 @@ public class sala {
 		return true;
 	}
 	
-	public  boolean estaLlena() {
+	public synchronized boolean estaLlena() {
 		return !(this.P2==null);//si p2 null, devuelve false (vacia), au que ahora que lo pienso revisar, si el P1 se va cerrar sala???, o dejar que se meta otro?
 	}
 	
 	public cliNHilo getP1() {
 		return this.P1;
 	}
-	public cliNHilo getP2() {
+	public synchronized cliNHilo getP2() {
 		return this.P2;
 	}
 	
@@ -37,6 +37,10 @@ public class sala {
 	
 	public boolean codCorrecto(String a) {
 		return this.cod.equalsIgnoreCase(a); //!case sensible
+	}
+	
+	public synchronized void borrarP2() {
+		this.P2=null;
 	}
 
 }
