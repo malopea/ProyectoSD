@@ -4,12 +4,16 @@ public class sala {
 	public String cod; //codigo de referencia a la sala, que permite unirse a otro jugador(sera random )
 	public cliNHilo P1;//El jugador sera el hilo, al final es el jugador dentro del paquete servidor
 	public cliNHilo P2;//Una sala como maximo esta formada por 2 jugadores
+	public boolean listoP1;
+	public boolean  listoP2;
 	
 	public sala(String a, cliNHilo b) {
 		this.cod=a;
 		this.P1=b;
 		this.P2=null; //Como es un jugador el que crea la sala, al crearse solo hay 1
 		//asignandole null permite saber cuando esta llena o vaciaa
+		this.listoP1=false;
+		this.listoP2=false;
 	}
 	
 	public synchronized boolean anadirP2(cliNHilo a) {
@@ -41,6 +45,10 @@ public class sala {
 	
 	public synchronized void borrarP2() {
 		this.P2=null;
+	}
+	
+	public synchronized boolean partidaLista() {
+		return this.listoP1&&this.listoP2;
 	}
 
 }

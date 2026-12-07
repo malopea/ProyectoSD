@@ -84,7 +84,7 @@ public class cliNHilo implements Runnable {
 				}
 				else { //Menu cuando esta en una sala
 					this.enviar("Introduce el número correspondiente para seleccionar la opción:");
-					this.enviar("1. Empezar partida"); //Si todavia no tiene compañero, le saldra un mensaje, se empezara en cuanto tengas compañero
+					this.enviar("1. Empezar partida (Marcar como listo)"); //Si todavia no tiene compañero, le saldra un mensaje, se empezara en cuanto tengas compañero
 					this.enviar("2. Ver compañero"); //Si uno de los 2 no esta "listo" podran comprobar el nombre del otro compañero
 					this.enviar("3. Salir/Cerrar la sala"); //si es el creador de la sala se cerrara, si no, se saldra y la dejara medio vacia
 					this.enviar("0. Salir"); //Aplicara la opcion 3 y luego cerrara el cliente
@@ -94,8 +94,33 @@ public class cliNHilo implements Runnable {
 					}
 					switch (selec) {
 					
-						case "1": //TODO
-							
+						case "1": 
+							sala salaAct= this.salaGen.buscarSala(this.codSala);
+							if(salaAct!=null) {
+								if(salaAct.getP2()==null) {
+									this.enviar("Todavia no hay un compañero en esta sala");
+								}
+								else {
+									if(this==salaAct.getP1()) {
+										salaAct.listoP1=true;
+									}
+									else {
+										salaAct.listoP2=true;
+									}
+									if(!salaAct.partidaLista()) {
+										this.enviar("Esperando a que tu compañero este listo...");
+										while(!salaAct.partidaLista()&&salaAct.getP2()!=null &&this.codSala!=null) {
+											Thread.sleep(200); //Si no gasta demasiados recursos
+										}
+									}
+									//Comenzar partida
+								}
+								
+								
+							}
+							else { //Se ha borrado la sala 
+								
+							}
 							break;
 						case "2":
 							String nComp;
@@ -178,7 +203,7 @@ public class cliNHilo implements Runnable {
 					
 			}
 			
-		} catch (IOException e) {
+		} catch (IOException | InterruptedException e) {
 			
 			e.printStackTrace();
 		}
