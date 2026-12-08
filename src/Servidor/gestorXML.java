@@ -200,8 +200,15 @@ public class gestorXML {
 				ArrayList<Integer> ptosParj=new ArrayList<>();
 				int i=0;
 				while(i<numParj) {
+					Element p = (Element) doc.getElementsByTagName("pareja").item(i);
+					String j1 = p.getElementsByTagName("jugador1").item(0).getTextContent();
+					String j2 = p.getElementsByTagName("jugador2").item(0).getTextContent();
+					int ptos = Integer.parseInt(p.getElementsByTagName("puntuacion").item(0).getTextContent());
+					String r = p.getElementsByTagName("estado").item(0).getTextContent();
+					txtParj.add(j1 + " y " + j2 + " son " + r + " con " + ptos + " puntos.");
+					ptosParj.add(ptos);
 					i++;
-				}
+				} //Personas y puntuacion puestos en dos arrays donde la puntuacion de un indice hace referencia a la apreja del mismo indice del otro array
 				
 			}
 			
