@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preguntas>
+	<pregunta dificultad="facil">
+		<enunciado>¿Qué prefieres escalar?</enunciado>
+		<opcion>Una montaña</opcion>
+		<opcion>Un arbol</opcion>
+	</pregunta>
+
+	<pregunta dificultad="facil">
+		<enunciado>¿Te gusta el sonido de los truenos?</enunciado>
+		<opcion>Sí</opcion>
+		<opcion>No</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="facil">
+		<enunciado>Si se te cruza un gato negro, ¿Qué haces?</enunciado>
+		<opcion>Acariciarlo</opcion>
+		<opcion>Dar media vuelta</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="facil">
+		<enunciado>Si un genio te concediera un deseo, ¿cual sería?</enunciado>
+		<opcion>Más deseos</opcion>
+		<opcion>Paz mundial</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="facil">
+		<enunciado>¿La totilla de patata lleva cebolla?</enunciado>
+		<opcion>Sí</opcion>
+		<opcion>No</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="facil">
+		<enunciado>¿La totilla de patata lleva cebolla?</enunciado>
+		<opcion>Sí</opcion>
+		<opcion>No</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="facil">
+		<enunciado>¿Qué prefieres cortar?</enunciado>
+		<opcion>Una cebolla</opcion>
+		<opcion>Madera</opcion>
+	</pregunta>
+
+	<pregunta dificultad="intermedia">
+		<enunciado>¿Qué especia prefieres?</enunciado>
+		<opcion>Pimenton</opcion>
+		<opcion>Perejil</opcion>
+		<opcion>Oregano</opcion>
+	</pregunta>
+
+	<pregunta dificultad="intermedia">
+		<enunciado>¿Donde preferirias perderte?</enunciado>
+		<opcion>Desierto</opcion>
+		<opcion>Bosque</opcion>
+		<opcion>Ikea</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="intermedia">
+		<enunciado>¿Donde preferirias perderte?</enunciado>
+		<opcion>Desierto</opcion>
+		<opcion>Bosque</opcion>
+		<opcion>Ikea</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="intermedia">
+		<enunciado>¿Qué tipo de instrumento prefieres?</enunciado>
+		<opcion>Viento</opcion>
+		<opcion>Percusión</opcion>
+		<opcion>Cuerda</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="intermedia">
+		<enunciado>¿Está breaking bad sobrevalorada?</enunciado>
+		<opcion>Sí</opcion>
+		<opcion>No</opcion>
+		<opcion>No la he visto</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="intermedia">
+		<enunciado>¿Donde preferirias comer?</enunciado>
+		<opcion>Casa</opcion>
+		<opcion>Restaurante</opcion>
+		<opcion>Picnic</opcion>
+	</pregunta>
+
+
+	<pregunta dificultad="dificil">
+		<enunciado>¿Que juego de mesa prefieres?</enunciado>
+		<opcion>Parchis</opcion>
+		<opcion>Ajedrez</opcion>
+		<opcion>La oca</opcion>
+		<opcion>Catan</opcion>
+	</pregunta>
+
+	<pregunta dificultad="dificil">
+		<enunciado>¿Qué transporte prefieres?</enunciado>
+		<opcion>Coche</opcion>
+		<opcion>Tren</opcion>
+		<opcion>Avión</opcion>
+		<opcion>Burro</opcion>
+	</pregunta>
+	
+	<pregunta dificultad="extra">
+		<enunciado>¿En que oceano preferirias nadar?</enunciado>
+		<opcion>Pacífico</opcion>
+		<opcion>Atlantico</opcion>
+		<opcion>Artico</opcion>
+		<opcion>Índico</opcion>
+		<opcion>Antartico</opcion>
+	</pregunta>
+</preguntas>
