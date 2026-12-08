@@ -114,6 +114,7 @@ public class cliNHilo implements Runnable {
 										}
 									}
 									//Comenzar partida
+									this.jugarPartida(salaAct);
 									
 								}
 								
@@ -226,6 +227,29 @@ public class cliNHilo implements Runnable {
 	
 	public String getNombre() {
 		return this.nom;
+	}
+	
+	public void jugarPartida(sala sala) {
+		this.enviar("Comenzando Partida");
+		this.enviar("Tendreís 30 segundos para responder cada pregunta con una opción");
+		this.enviar("Para responder escribir el número que precede la respuesta");
+		int i=0;
+		while(i<5) {
+			this.ejecutarRonda(sala,i+1);
+			i++;
+		}
+		if(sala.puntuacion==100) {
+			this.enviar("¡¡¡Habeis respondido todas las perguntas iguales!!!");
+			this.enviar("Iniciando ronda extra");
+			this.ejecutarRonda(sala,6);
+		}
+		this.enviar("Vuestra puntuación es:");
+		//this enviar pasando el puntuacion a string
+		
+	}
+	
+	public void ejecutarRonda(sala sala,int nRonda) {
+		
 	}
 	
 

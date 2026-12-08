@@ -1,5 +1,7 @@
 package Servidor;
 
+import java.util.ArrayList;
+
 public class sala {
 	public String cod; //codigo de referencia a la sala, que permite unirse a otro jugador(sera random )
 	public cliNHilo P1;//El jugador sera el hilo, al final es el jugador dentro del paquete servidor
@@ -7,8 +9,11 @@ public class sala {
 	public boolean listoP1;
 	public boolean  listoP2;
 	public int puntuacion;
+	public ArrayList<pregunta> pregs;
+	public int respP1;
+	public int respP2;
 	
-	public sala(String a, cliNHilo b) {
+	public sala(String a, cliNHilo b, ArrayList<pregunta> c) {
 		this.cod=a;
 		this.P1=b;
 		this.P2=null; //Como es un jugador el que crea la sala, al crearse solo hay 1
@@ -16,6 +21,9 @@ public class sala {
 		this.listoP1=false;
 		this.listoP2=false;
 		this.puntuacion=0;
+		this.pregs=c;
+		this.respP1=0;
+		this.respP2=0;
 	}
 	
 	public synchronized boolean anadirP2(cliNHilo a) {
@@ -51,6 +59,31 @@ public class sala {
 	
 	public synchronized boolean partidaLista() {
 		return this.listoP1&&this.listoP2;
+	}
+	
+	public synchronized boolean repuestasEnv() {
+		return (this.respP1!=0)&&(this.respP2!=0); //0 sirve para decir que no ha envieado respuesta, si el tiempo ha acabado y no ha enviado respuesta, tiene 0 y por tanto fallan los 2
+	}
+	
+	public synchronized void resetResp() {
+		this.respP1=0;
+		this.respP2=0;
+	}
+	
+	public synchronized void guardarResp(cliNHilo jug, int r) {
+		if(jug==this.P1) {
+			this.respP1=r;
+		}
+		else {
+			this.respP2=r;
+		}
+	}
+	
+	public synchronized boolean respIguales() {
+		if(this.repuestasEnv()) {
+			return this.respP1==this.respP2;
+		}
+		return false;
 	}
 
 }

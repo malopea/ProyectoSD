@@ -7,8 +7,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public class salaManejador {
 	
 	public ConcurrentHashMap<String, sala> listaSalas=new ConcurrentHashMap<>(); //concurrent es como un hashmap normal, pero que permite su uso en servidores concurrentes
+	public gestorXML gestPregs;
 	
-	public salaManejador() {
+	public salaManejador(gestorXML a) {
+		this.gestPregs=a;
 		
 	}
 	
@@ -27,7 +29,7 @@ public class salaManejador {
 		
 		
 		String codStr = new String(cod);
-		sala salaAct= new sala(codStr,a);
+		sala salaAct= new sala(codStr,a,this.gestPregs.getPregsPart());
 		listaSalas.put(codStr, salaAct);	
 		
 		return codStr;
@@ -42,7 +44,7 @@ public class salaManejador {
 		else {
 			boolean result=pos.anadirP2(a); //true si consigue meterle, false caso contrario
 			if(result) {
-				return codP;
+				return codP.trim().toLowerCase();
 			}
 			else {
 				return null;
