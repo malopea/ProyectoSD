@@ -193,7 +193,7 @@ public class gestorXML {
 			int numParj = doc.getElementsByTagName("pareja").getLength();
 			if(numParj==0) {
 				fin.add("De momento no existen parejas");
-				return fin;
+				
 			}
 			else {
 				ArrayList<String> txtParj=new ArrayList<>();
@@ -209,7 +209,26 @@ public class gestorXML {
 					ptosParj.add(ptos);
 					i++;
 				} //Personas y puntuacion puestos en dos arrays donde la puntuacion de un indice hace referencia a la apreja del mismo indice del otro array
+				fin.add("Lista de parejas:");
+				int pos=1;
+				int iter;
+				int cmp;
+				while(!ptosParj.isEmpty()) { //Algoritmo poco eficiente, pero util debido a las pocas cantidades de datos utilizados
+					iter=0;
+					cmp=0;
+					while(iter<ptosParj.size()) {
+						if(ptosParj.get(iter)>ptosParj.get(cmp)) {
+							cmp=iter;							
+						}
+						iter++;
+					}
+					fin.add(pos+"º. "+txtParj.get(cmp));
+					txtParj.remove(cmp);
+					ptosParj.remove(cmp);
+					pos++;
+				}
 				
+						
 			}
 			
 			
@@ -227,7 +246,7 @@ public class gestorXML {
 		}
 		
 		
-		return null;
+		return fin;
 	}
 
 }
