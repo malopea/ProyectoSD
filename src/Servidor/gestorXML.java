@@ -12,14 +12,21 @@ import org.xml.sax.SAXException;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 
 public class gestorXML {
 	ArrayList<pregunta> listaPregs;
+	File archXMLRank;
 	
 	public gestorXML(String rutaXML, String rutaXML2) {
 		this.listaPregs=new ArrayList<>();
 		File archXML= new File(rutaXML);
-		File archXMLRank=new File(rutaXML2);
+		this.archXMLRank=new File(rutaXML2);
 		this.cargaPregs(archXML);
 		
 	}
@@ -127,6 +134,62 @@ public class gestorXML {
 		
 		return pregPart; 
 		
+	}
+	
+	public void guardarPareja(String nomP1, String nomP2, int ptos) {
+		DocumentBuilderFactory fabr = DocumentBuilderFactory.newInstance();
+		try {
+			DocumentBuilder bd = fabr.newDocumentBuilder();
+			Document doc = bd.parse(this.archXMLRank);
+			doc.getDocumentElement().normalize();
+			Element inic = doc.getDocumentElement();
+			Element elPareja = doc.createElement("pareja");
+			Element elP1=doc.createElement("jugador1");
+			elP1.setTextContent(nomP1);
+			elPareja.appendChild(elP1);
+			Element elP2=doc.createElement("jugador2");
+			elP2.setTextContent(nomP2);
+			elPareja.appendChild(elP2);
+			Element elPtos=doc.createElement("juntuacion");
+			elPtos.setTextContent(String.valueOf(ptos));
+			elPareja.appendChild(elPtos);
+			Element elRelacion =doc.createElement("estado");
+			String rel = rangoAfinidad.obtenerRango(ptos).getNombre();
+			elRelacion.setTextContent(rel);
+			elPareja.appendChild(elRelacion);
+			inic.appendChild(elRelacion);
+			
+			TransformerFactory tf = TransformerFactory.newInstance();
+			Transformer transformer = tf.newTransformer();
+			transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+			transformer.setOutputProperty(OutputKeys.DOCTYPE_SYSTEM, "ranking.dtd");
+			transformer.transform(new DOMSource(doc), new StreamResult(this.archXMLRank));
+			
+			
+			
+			
+		} catch (ParserConfigurationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SAXException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (TransformerException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public synchronized ArrayList<String> obtRank(){ //Obviamente dev arraylistn porque el gestor no puede mostrarlo
+		ArrayList<String> fin= new ArrayList<>();
+		DocumentBuilderFactory fabr = DocumentBuilderFactory.newInstance();
+		DocumentBuilder bd =fabr.newDocumentBuilder
+		
+		
+		return null;
 	}
 
 }

@@ -257,10 +257,13 @@ public class cliNHilo implements Runnable {
 		boolean esP1;
 		esP1=(sala.getP1()==this);
 		if(esP1) {
+			this.salaGen.gestPregs.guardarPareja(nom, sala.getP2().nom, sala.puntuacion);
 			this.salaGen.eliminarSala(this.codSala);
 		}
 		this.codSala=null;
 	}
+	
+	
 	
 	public void ejecutarRonda(sala sala,int nRonda) {
 		pregunta preg=sala.pregs.get(nRonda-1);
