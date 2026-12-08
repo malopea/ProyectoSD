@@ -6,13 +6,13 @@ public enum dificultad {
 	public int getPuntos() {
 		switch (this) {
 			case FACIL:
-				return 1;
+				return 15;
 			case INTERMEDIA:
-				return 2;
+				return 20;
 			case DIFICIL:
-				return 3;
+				return 30;
 			case EXTRA:
-				return 5;
+				return 900;
 			default:
 				return 0;
 		}
