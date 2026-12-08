@@ -31,12 +31,6 @@
 	</pregunta>
 	
 	<pregunta dificultad="facil">
-		<enunciado>¿La totilla de patata lleva cebolla?</enunciado>
-		<opcion>Sí</opcion>
-		<opcion>No</opcion>
-	</pregunta>
-	
-	<pregunta dificultad="facil">
 		<enunciado>¿Qué prefieres cortar?</enunciado>
 		<opcion>Una cebolla</opcion>
 		<opcion>Madera</opcion>
@@ -54,14 +48,7 @@
 		<opcion>Desierto</opcion>
 		<opcion>Bosque</opcion>
 		<opcion>Ikea</opcion>
-	</pregunta>
-	
-	<pregunta dificultad="intermedia">
-		<enunciado>¿Donde preferirias perderte?</enunciado>
-		<opcion>Desierto</opcion>
-		<opcion>Bosque</opcion>
-		<opcion>Ikea</opcion>
-	</pregunta>
+	</pregunta>	
 	
 	<pregunta dificultad="intermedia">
 		<enunciado>¿Qué tipo de instrumento prefieres?</enunciado>

@@ -6,6 +6,7 @@ public class sala {
 	public cliNHilo P2;//Una sala como maximo esta formada por 2 jugadores
 	public boolean listoP1;
 	public boolean  listoP2;
+	public int puntuacion;
 	
 	public sala(String a, cliNHilo b) {
 		this.cod=a;
@@ -14,6 +15,7 @@ public class sala {
 		//asignandole null permite saber cuando esta llena o vaciaa
 		this.listoP1=false;
 		this.listoP2=false;
+		this.puntuacion=0;
 	}
 	
 	public synchronized boolean anadirP2(cliNHilo a) {
