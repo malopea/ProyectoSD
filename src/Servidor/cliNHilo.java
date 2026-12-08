@@ -8,6 +8,7 @@ import java.io.OutputStreamWriter;
 import java.net.Socket;
 import java.net.SocketException;
 import java.net.SocketTimeoutException;
+import java.util.ArrayList;
 import java.util.concurrent.BrokenBarrierException;
 
 public class cliNHilo implements Runnable {
@@ -73,7 +74,13 @@ public class cliNHilo implements Runnable {
 								this.enviar(this.codSala);
 							}
 							break;
-						case "3": //TODO
+						case "3": 
+							ArrayList<String> most=this.salaGen.gestPregs.obtRank();
+							int i=0;
+							while(i<most.size()) {
+								this.enviar(most.get(i));
+								i++;
+							}
 							break;
 						case "0":
 							conexAbierta=false;
