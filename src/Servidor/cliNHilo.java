@@ -6,6 +6,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.concurrent.BrokenBarrierException;
 
 public class cliNHilo implements Runnable {
 	
@@ -217,6 +220,7 @@ public class cliNHilo implements Runnable {
 			this.salida.write(a);
 			this.salida.newLine();
 			this.salida.flush();
+			
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -243,12 +247,85 @@ public class cliNHilo implements Runnable {
 			this.enviar("Iniciando ronda extra");
 			this.ejecutarRonda(sala,6);
 		}
-		this.enviar("Vuestra puntuación es:");
+		this.enviar("Vuestra puntuación es "+sala.puntuacion+"!!!!");
 		//this enviar pasando el puntuacion a string
 		
 	}
 	
 	public void ejecutarRonda(sala sala,int nRonda) {
+		pregunta preg=sala.pregs.get(nRonda-1);
+		try {
+			boolean quedaT=true;
+			sala.barrera.await();
+			long tempLim=System.currentTimeMillis()+30000;
+			this.enviar("Ronda "+nRonda);
+			this.enviar(preg.enunciado);
+			int resp=0;
+			try {
+				this.cliS.setSoTimeout(30000);
+				int respP=preg.dif.getNumOpciones();
+				int i=0;
+				while(i<respP) {
+					this.enviar((i+1)+". "+preg.opc.get(i));
+					i++;
+				}
+				while((resp<1||resp>respP)&&quedaT) {
+					if(tempLim-System.currentTimeMillis()<=0) {
+						quedaT=false;
+						resp=0;
+					}
+					else {
+						this.cliS.setSoTimeout((int) (tempLim-System.currentTimeMillis()));
+						try {
+							resp= Integer.parseInt(this.entrada.readLine().trim());
+							if (resp < 1 || resp > respP) {
+								this.enviar("Opción invalida, introduce un numero adecuado");
+							}
+						} catch (NumberFormatException e) {
+							this.enviar("Eso no es un número, introduce un numero adecuado");
+							resp = 0;
+						}
+						
+					}
+					
+				}
+			}
+			catch(SocketTimeoutException e) {
+				this.enviar("Tiempo sobrepasado");
+				resp=0;
+				
+			}
+			finally {
+				this.cliS.setSoTimeout(0);
+			}
+			sala.guardarResp(this, resp);
+			this.enviar("Esperando a que tu amigo responda");
+			sala.barrera.await();
+			boolean esP1;
+			esP1=(sala.getP1()==this);
+			if(esP1) {
+				if(sala.respIguales()) {
+					sala.puntuacion=sala.puntuacion+preg.dif.getPuntos();
+				}
+				sala.respP1=0;
+				sala.respP2=0;
+			}
+			sala.barrera.await();
+		
+			
+			
+			
+			
+		} catch (InterruptedException | BrokenBarrierException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SocketException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 	}
 	

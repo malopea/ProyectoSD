@@ -1,6 +1,7 @@
 package Servidor;
 
 import java.util.ArrayList;
+import java.util.concurrent.CyclicBarrier;
 
 public class sala {
 	public String cod; //codigo de referencia a la sala, que permite unirse a otro jugador(sera random )
@@ -12,6 +13,7 @@ public class sala {
 	public ArrayList<pregunta> pregs;
 	public int respP1;
 	public int respP2;
+	public CyclicBarrier barrera;
 	
 	public sala(String a, cliNHilo b, ArrayList<pregunta> c) {
 		this.cod=a;
@@ -24,6 +26,7 @@ public class sala {
 		this.pregs=c;
 		this.respP1=0;
 		this.respP2=0;
+		this.barrera=new CyclicBarrier(2);
 	}
 	
 	public synchronized boolean anadirP2(cliNHilo a) {
