@@ -248,8 +248,18 @@ public class cliNHilo implements Runnable {
 			this.ejecutarRonda(sala,6);
 		}
 		this.enviar("Vuestra puntuación es "+sala.puntuacion+"!!!!");
-		//this enviar pasando el puntuacion a string
-		
+		try {
+			sala.barrera.await();
+		} catch (InterruptedException | BrokenBarrierException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		boolean esP1;
+		esP1=(sala.getP1()==this);
+		if(esP1) {
+			this.salaGen.eliminarSala(this.codSala);
+		}
+		this.codSala=null;
 	}
 	
 	public void ejecutarRonda(sala sala,int nRonda) {
@@ -311,6 +321,7 @@ public class cliNHilo implements Runnable {
 				sala.respP2=0;
 			}
 			sala.barrera.await();
+			Thread.sleep(2000);//Para que no vayan tan rapido
 		
 			
 			
