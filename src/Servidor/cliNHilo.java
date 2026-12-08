@@ -244,6 +244,12 @@ public class cliNHilo implements Runnable {
 		this.enviar("Comenzando Partida");
 		this.enviar("Tendreís 30 segundos para responder cada pregunta con una opción");
 		this.enviar("Para responder escribir el número que precede la respuesta");
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		int i=0;
 		while(i<5) {
 			this.ejecutarRonda(sala,i+1);
@@ -273,6 +279,7 @@ public class cliNHilo implements Runnable {
 		}
 		
 		this.enviar("Vuestra puntuación es "+sala.puntuacion+"!!!!");
+		
 		try {
 			sala.barrera.await();
 		} catch (InterruptedException | BrokenBarrierException e) {

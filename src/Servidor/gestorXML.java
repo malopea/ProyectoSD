@@ -136,7 +136,7 @@ public class gestorXML {
 		
 	}
 	
-	public void guardarPareja(String nomP1, String nomP2, int ptos) {
+	public synchronized void guardarPareja(String nomP1, String nomP2, int ptos) {
 		DocumentBuilderFactory fabr = DocumentBuilderFactory.newInstance();
 		try {
 			DocumentBuilder bd = fabr.newDocumentBuilder();
@@ -150,14 +150,14 @@ public class gestorXML {
 			Element elP2=doc.createElement("jugador2");
 			elP2.setTextContent(nomP2);
 			elPareja.appendChild(elP2);
-			Element elPtos=doc.createElement("juntuacion");
+			Element elPtos=doc.createElement("puntuacion");
 			elPtos.setTextContent(String.valueOf(ptos));
 			elPareja.appendChild(elPtos);
 			Element elRelacion =doc.createElement("estado");
 			String rel = rangoAfinidad.obtenerRango(ptos).getNombre();
 			elRelacion.setTextContent(rel);
 			elPareja.appendChild(elRelacion);
-			inic.appendChild(elRelacion);
+			inic.appendChild(elPareja);
 			
 			TransformerFactory tf = TransformerFactory.newInstance();
 			Transformer transformer = tf.newTransformer();

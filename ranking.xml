@@ -1,4 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE ranking SYSTEM "ranking.dtd">
 <ranking>
+        
+    
+    <pareja>
+                
+        <jugador1>Jonas</jugador1>
+                
+        <jugador2>Jaime</jugador2>
+                
+        <puntuacion>2</puntuacion>
+                
+        <estado>Enemigo</estado>
+            
+    </pareja>
+    
+    <pareja>
+        <jugador1>j</jugador1>
+        <jugador2>d</jugador2>
+        <puntuacion>0</puntuacion>
+        <estado>Nemesis</estado>
+    </pareja>
 </ranking>
