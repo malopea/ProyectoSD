@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT ranking (pareja*)>
+<!ELEMENT pareja (jugador1, jugador2, puntuacion, estado)>
+<!ELEMENT jugador1 (#PCDATA)>
+<!ELEMENT jugador2 (#PCDATA)>
+<!ELEMENT puntuacion (#PCDATA)>
+<!ELEMENT estado (#PCDATA)>

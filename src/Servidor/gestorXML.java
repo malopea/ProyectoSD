@@ -16,9 +16,10 @@ import javax.xml.parsers.ParserConfigurationException;
 public class gestorXML {
 	ArrayList<pregunta> listaPregs;
 	
-	public gestorXML(String rutaXML) {
+	public gestorXML(String rutaXML, String rutaXML2) {
 		this.listaPregs=new ArrayList<>();
 		File archXML= new File(rutaXML);
+		File archXMLRank=new File(rutaXML2);
 		this.cargaPregs(archXML);
 		
 	}

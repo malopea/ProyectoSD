@@ -11,7 +11,7 @@ public class servidor {
 	
 	public static void main(String[] args) {
 		ExecutorService poolHi = Executors.newCachedThreadPool();
-		gestorXML gestXML= new gestorXML("preguntas.xml");
+		gestorXML gestXML= new gestorXML("preguntas.xml","ranking.xml");
 		salaManejador salaGen= new salaManejador(gestXML);
 		
 		
