@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!ELEMENT preguntas (pregunta+)>
+<!ELEMENT pregunta (enunciado, opcion+)>
+<!ATTLIST pregunta dificultad (facil|intermedia|dificil|extra) #REQUIRED>
+<!ELEMENT enunciado (#PCDATA)>
+<!ELEMENT opcion (#PCDATA)>
