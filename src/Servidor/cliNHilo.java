@@ -254,6 +254,24 @@ public class cliNHilo implements Runnable {
 			this.enviar("Iniciando ronda extra");
 			this.ejecutarRonda(sala,6);
 		}
+		boolean esP1;
+		esP1=(sala.getP1()==this);
+		if(esP1) {
+			int ptosExt=this.anadirPtosNombre(this.nom, sala.getP2().nom);
+			sala.puntuacion=sala.puntuacion+ptosExt;
+			if(sala.puntuacion<0) {
+				sala.puntuacion=0;
+			}
+			if(sala.puntuacion>100) {
+				if(sala.puntuacion>1000) {
+					sala.puntuacion=1000;
+				}
+				else {
+					sala.puntuacion=100;
+				}
+			}
+		}
+		
 		this.enviar("Vuestra puntuación es "+sala.puntuacion+"!!!!");
 		try {
 			sala.barrera.await();
@@ -261,7 +279,7 @@ public class cliNHilo implements Runnable {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		boolean esP1;
+		
 		esP1=(sala.getP1()==this);
 		if(esP1) {
 			this.salaGen.gestPregs.guardarPareja(nom, sala.getP2().nom, sala.puntuacion);
@@ -348,6 +366,26 @@ public class cliNHilo implements Runnable {
 			e.printStackTrace();
 		}
 		
+	}
+	
+	public int anadirPtosNombre(String n1, String n2) {
+		int i=0;
+		int i2;
+		n1=n1.trim().toLowerCase();
+		n2=n2.trim().toLowerCase();
+		int ptosExt=0;
+		while(i<n1.length()) {
+			i2=0;
+			while(i2<n2.length()) {
+				if(n1.charAt(i)==n2.charAt(i2)) {
+					ptosExt++;
+				}
+				i2++;
+			}
+			i++;
+		}
+		
+		return ptosExt;
 	}
 	
 
