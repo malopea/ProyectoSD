@@ -186,7 +186,38 @@ public class gestorXML {
 	public synchronized ArrayList<String> obtRank(){ //Obviamente dev arraylistn porque el gestor no puede mostrarlo
 		ArrayList<String> fin= new ArrayList<>();
 		DocumentBuilderFactory fabr = DocumentBuilderFactory.newInstance();
-		DocumentBuilder bd =fabr.newDocumentBuilder
+		try {
+			DocumentBuilder bd =fabr.newDocumentBuilder();
+			Document doc=bd.parse(this.archXMLRank);
+			doc.getDocumentElement().normalize();
+			int numParj = doc.getElementsByTagName("pareja").getLength();
+			if(numParj==0) {
+				fin.add("De momento no existen parejas");
+				return fin;
+			}
+			else {
+				ArrayList<String> txtParj=new ArrayList<>();
+				ArrayList<Integer> ptosParj=new ArrayList<>();
+				int i=0;
+				while(i<numParj) {
+					i++;
+				}
+				
+			}
+			
+			
+			
+			
+		} catch (ParserConfigurationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SAXException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 		
 		return null;
