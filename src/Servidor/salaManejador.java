@@ -57,6 +57,9 @@ public class salaManejador {
 	}
 	
 	public sala buscarSala(String cod) {
+		if(cod==null) {
+			return null;
+		}
 		return this.listaSalas.get(cod);
 	}
 	

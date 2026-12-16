@@ -131,7 +131,7 @@ public class cliNHilo implements Runnable {
 								
 							}
 							else { //Se ha borrado la sala 
-								
+								this.codSala = null;
 							}
 							break;
 						case "2":
