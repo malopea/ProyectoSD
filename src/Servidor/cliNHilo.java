@@ -278,9 +278,11 @@ public class cliNHilo implements Runnable {
 			}
 		}
 		
-		this.enviar("Vuestra puntuación es "+sala.puntuacion+"!!!!");
+		
 		
 		try {
+			sala.barrera.await();
+			this.enviar("Vuestra puntuación es " + sala.puntuacion + "!!!!");
 			sala.barrera.await();
 		} catch (InterruptedException | BrokenBarrierException e) {
 			// TODO Auto-generated catch block
