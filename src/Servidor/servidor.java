@@ -27,6 +27,9 @@ public class servidor {
 			
 			e.printStackTrace();
 		}
+		finally {
+			poolHi.close();
+		}
 		
 		
 	}
